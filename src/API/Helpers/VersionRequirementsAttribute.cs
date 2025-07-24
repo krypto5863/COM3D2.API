@@ -1,8 +1,8 @@
 ﻿using System;
 
-namespace COM3D2API
+namespace COM3D2API.Helpers
 {
-	[AttributeUsage(AttributeTargets.Class, Inherited = false, AllowMultiple = false)]
+	[AttributeUsage(AttributeTargets.Class, Inherited = false)]
 	public sealed class VersionRequirementsAttribute : Attribute
 	{
 		public string PluginName { get; }

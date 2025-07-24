@@ -1,11 +1,12 @@
-﻿using BepInEx;
+﻿using System.Security;
+using System.Security.Permissions;
+using BepInEx;
 using BepInEx.Logging;
 using COM3D2API.Character;
 using COM3D2API.Helpers;
 using COM3D2API.UI;
-using System.Security;
-using System.Security.Permissions;
 using COM3D2API.Utilities;
+using SaveDataExtended;
 using UnityEngine;
 
 [module: UnverifiableCode]
@@ -17,7 +18,7 @@ namespace COM3D2API
 	/// Contains information about the plugin itself
 	/// </summary>
 	[BepInPlugin(PluginGuid, PluginName, PluginVersion)]
-	[BepInDependency(SaveDataExtended.SaveDataExt.Guid)]
+	[BepInDependency(SaveDataExt.Guid)]
 	public class Com3D2Api : BaseUnityPlugin
 	{
 		/// <summary>
@@ -46,6 +47,7 @@ namespace COM3D2API
 
 			gameObject.GetOrAddComponent<UnityMainThreadDispatcher>();
 
+			/*
 #if DEBUG
 			EditModeApi.InjectSlider("Debug Slider", "body_all_slider", f =>
 			{
@@ -69,6 +71,7 @@ namespace COM3D2API
 				Logger.LogDebug($"Slider set to {f}");
 			}, () => 0.25f);
 #endif
+*/
 		}
 
 		private void Start()

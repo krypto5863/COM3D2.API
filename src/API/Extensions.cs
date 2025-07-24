@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
+using JetBrains.Annotations;
 using UnityEngine;
 
 namespace COM3D2API
@@ -65,6 +66,38 @@ namespace COM3D2API
 				// Add the item if the index is invalid
 				list.Add(newItem);
 			}
+		}
+
+		/// <summary>
+		/// Safely gets the element at the specified index or returns null if the index is out of range.
+		/// </summary>
+		[CanBeNull]
+		public static T SafeGet<T>(this T[] array, int index) where T : class
+		{
+			var arrayIsNull = array == null;
+			var indexLessThan0 = index < 0;
+			
+			if (arrayIsNull || indexLessThan0)
+				return null;
+
+			var indexGreaterThanLength = index >= array.Length;
+			return indexGreaterThanLength ? null : array[index];
+		}
+
+		/// <summary>
+		/// Safely gets the element at the specified index or returns null if the index is out of range.
+		/// </summary>
+		[CanBeNull]
+		public static T SafeGet<T>(this List<T> array, int index) where T : class
+		{
+			var arrayIsNull = array == null;
+			var indexLessThan0 = index < 0;
+
+			if (arrayIsNull || indexLessThan0)
+				return null;
+
+			var indexGreaterThanLength = index >= array.Count;
+			return indexGreaterThanLength ? null : array[index];
 		}
 
 		/// <summary>

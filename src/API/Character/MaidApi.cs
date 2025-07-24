@@ -1,6 +1,7 @@
-﻿using HarmonyLib;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
+using HarmonyLib;
+using SaveDataExtended;
 
 namespace COM3D2API.Character
 {
@@ -12,11 +13,11 @@ namespace COM3D2API.Character
 		{
 			RegisterHooks();
 
-			SaveDataExtended.Events.PresetBeingSaved += SaveDataExtOnPresetBeingSaved;
-			SaveDataExtended.Events.PresetLoaded += SaveDataExtOnPresetLoaded;
+			Events.PresetBeingSaved += SaveDataExtOnPresetBeingSaved;
+			Events.PresetLoaded += SaveDataExtOnPresetLoaded;
 
-			SaveDataExtended.Events.SaveBeingSaved += SaveDataExtOnSaveBeingSaved;
-			SaveDataExtended.Events.SaveLoaded += SaveDataExtOnSaveLoaded;
+			Events.SaveBeingSaved += SaveDataExtOnSaveBeingSaved;
+			Events.SaveLoaded += SaveDataExtOnSaveLoaded;
 		}
 
 		private static void SaveDataExtOnPresetBeingSaved(Maid maid, CharacterMgr.PresetType presetType)

@@ -101,16 +101,15 @@ namespace COM3D2API.Helpers
 				catch (ReflectionTypeLoadException ex)
 				{
 					// Log the error or handle it silently if preferred
-					COM3D2API.Com3D2Api.Logger.LogError($"Failed to load types from assembly: {assembly.FullName}");
+					Com3D2Api.Logger.LogError($"Failed to load types from assembly: {assembly.FullName}");
 
 					// You can log the loader exceptions here if needed
 					foreach (var loaderException in ex.LoaderExceptions)
 					{
-						COM3D2API.Com3D2Api.Logger.LogError(loaderException.Message);
+						Com3D2Api.Logger.LogError(loaderException.Message);
 					}
 
 					// Skip this assembly and continue with the rest
-					continue;
 				}
 			}
 

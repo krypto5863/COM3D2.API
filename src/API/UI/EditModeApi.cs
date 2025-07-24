@@ -1,6 +1,6 @@
-﻿using HarmonyLib;
-using System;
+﻿using System;
 using System.Collections.Generic;
+using HarmonyLib;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
@@ -53,6 +53,7 @@ namespace COM3D2API.UI
 					CategoryButtonCallback(newButton);
 					customButton.OnClickAction();
 				}));
+				uiButton.isEnabled = true;
 
 				customButton.ButtonCreatedCallback?.Invoke(newButton);
 			}
@@ -171,7 +172,7 @@ namespace COM3D2API.UI
 			BaseMgr<CostumePartsEnabledMgr>.Instance.CloseRandomPresetPanel();
 		}
 
-		private static partial class Hooks
+		private static class Hooks
 		{
 			[HarmonyPostfix, HarmonyPatch(typeof(SceneEdit), nameof(SceneEdit.ToView))]
 			private static void ToViewHide()
