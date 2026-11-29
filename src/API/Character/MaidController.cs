@@ -178,14 +178,13 @@ namespace COM3D2API.Character
 				// Handle each preset type with a switch statement
 				switch (presetType)
 				{
+					// Ranges mirror CharacterMgr.PresetSet (game 3.41): Body 1-213 + 259-266, Wear 214-252.
 					case CharacterMgr.PresetType.Body:
-						// Body preset has two ranges: 1-80 and 116-123
-						if ((mp.idx >= 1 && mp.idx <= 80) || (mp.idx >= 116 && mp.idx <= 123)) isValid = true;
+						if ((mp.idx >= 1 && mp.idx <= 213) || (mp.idx >= 259 && mp.idx <= 266)) isValid = true;
 						break;
 
 					case CharacterMgr.PresetType.Wear:
-						// Wear preset is a single range: 81-110
-						if (mp.idx >= 81 && mp.idx <= 110) isValid = true;
+						if (mp.idx >= 214 && mp.idx <= 252) isValid = true;
 						break;
 
 					default:

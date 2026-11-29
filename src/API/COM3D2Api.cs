@@ -31,7 +31,7 @@ namespace COM3D2API
 		public const string PluginName = "COM3D2 API";
 
 		/// <summary> Version of the plugin </summary>
-		public const string PluginVersion = "2.3";
+		public const string PluginVersion = "2.4";
 
 		internal new static ManualLogSource Logger;
 
